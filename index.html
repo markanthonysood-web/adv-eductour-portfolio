@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DavaoOS // Educational Tour 2026</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Desktop Environment -->
+  <div class="desktop" id="desktop">
+
+    <!-- IT / CET Educational Tour Wallpaper Label -->
+    <div class="wallpaper-mark" aria-hidden="true">
+      <span class="wp-kicker">HCDC • BS INFORMATION TECHNOLOGY</span>
+      <h1>CET EDUCATIONAL<br />TOUR 2026</h1>
+      <span class="wp-sub">DATA CENTERS • SOFTWARE ENGINEERING • CENTRAL 911 • DAVAO CITY</span>
+    </div>
+
+    <!-- Desktop Shortcuts (Left Column) -->
+    <div class="desktop-icons">
+      <button class="desk-icon" data-open="win-pass" type="button">
+        <span class="icon-badge badge-teal">ID</span>
+        <span class="icon-label">Delegate.id</span>
+      </button>
+      <button class="desk-icon" data-open="win-stops" type="button">
+        <span class="icon-badge badge-sage">DIR</span>
+        <span class="icon-label">Tour Stops</span>
+      </button>
+      <button class="desk-icon" data-open="win-photos" type="button">
+        <span class="icon-badge badge-amber">IMG</span>
+        <span class="icon-label">Photo Archive</span>
+      </button>
+      <button class="desk-icon" data-open="win-notes" type="button">
+        <span class="icon-badge badge-coral">TXT</span>
+        <span class="icon-label">Field Notes.txt</span>
+      </button>
+    </div>
+
+    <!-- =====================================================
+         WINDOW 1: DELEGATE ID (Draggable + Fullscreen)
+         ===================================================== -->
+    <div class="window active" id="win-pass" data-label="Delegate.id" style="top: 44px; left: 150px; width: 475px;">
+      <div class="titlebar" data-drag="win-pass">
+        <div class="win-controls">
+          <button class="ctl close" data-close="win-pass" type="button" title="Close" aria-label="Close">×</button>
+          <button class="ctl min" data-min="win-pass" type="button" title="Minimize" aria-label="Minimize">−</button>
+          <button class="ctl max" data-max="win-pass" type="button" title="Toggle Full Screen" aria-label="Toggle Full Screen">⤢</button>
+        </div>
+        <span class="win-title">Delegate_Pass.id — HCDC BSIT</span>
+        <span class="win-meta">VERIFIED</span>
+      </div>
+
+      <div class="win-body pass-body">
+        <div class="pass-top">
+          <img class="pass-avatar" src="assets/prof.jpg" alt="Mark Anthony C. Sood" onerror="this.src='https://placehold.co/180x210/1b4332/fefae0?text=MARK'">
+          <div class="pass-info">
+            <span class="mono-lbl">DELEGATE // NOV 24, 2026</span>
+            <h2>Mark Anthony C. Sood</h2>
+            <p class="pass-role">BS Information Technology</p>
+            <p class="pass-school">Holy Cross of Davao College</p>
+            <div class="chip-row">
+              <span class="chip">5 Stops</span>
+              <span class="chip">Davao City</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="pass-bio" id="passBioText">
+          Future developer and tech enthusiast capturing hands-on insights into Davao's IT infrastructure, software engineering, and smart-city emergency response systems.
+        </p>
+
+        <div class="pass-itinerary hidden" id="passItinerary">
+          <div class="mono-lbl">AUTHORIZED TOUR ACCESS</div>
+          <ul>
+            <li><span>01</span> PLDT &amp; VITRO Data Center</li>
+            <li><span>02</span> Buffet 101 — SM Lanang</li>
+            <li><span>03</span> Jairosoft Software Hub</li>
+            <li><span>04</span> Public Safety &amp; Security Office</li>
+            <li><span>05</span> Central 911 Command Center</li>
+          </ul>
+        </div>
+
+        <div class="pass-actions">
+          <button class="os-btn" id="togglePassBtn" type="button">Show Tour Clearance</button>
+          <button class="os-btn primary" data-open="win-stops" type="button">Open Tour Stops →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         WINDOW 2: TOUR STOPS FILE EXPLORER
+         ===================================================== -->
+    <div class="window" id="win-stops" data-label="Tour Stops" style="top: 68px; left: 250px; width: 790px;">
+      <div class="titlebar" data-drag="win-stops">
+        <div class="win-controls">
+          <button class="ctl close" data-close="win-stops" type="button" title="Close" aria-label="Close">×</button>
+          <button class="ctl min" data-min="win-stops" type="button" title="Minimize" aria-label="Minimize">−</button>
+          <button class="ctl max" data-max="win-stops" type="button" title="Toggle Full Screen" aria-label="Toggle Full Screen">⤢</button>
+        </div>
+        <span class="win-title">File Explorer — /davao-tour-2026/stops</span>
+        <span class="win-meta" id="stopPathTag">01 / 05</span>
+      </div>
+
+      <div class="explorer-layout">
+        <aside class="explorer-sidebar">
+          <div class="side-heading">LOCATIONS</div>
+          <button class="side-item active" data-stop="0" type="button">01. VITRO &amp; PLDT</button>
+          <button class="side-item" data-stop="1" type="button">02. Buffet 101</button>
+          <button class="side-item" data-stop="2" type="button">03. Jairosoft</button>
+          <button class="side-item" data-stop="3" type="button">04. PSSO Davao</button>
+          <button class="side-item" data-stop="4" type="button">05. Central 911</button>
+        </aside>
+
+        <div class="explorer-content">
+          <div class="exp-header">
+            <div>
+              <span class="mono-lbl" id="stopCat">INFRASTRUCTURE &amp; CONNECTIVITY</span>
+              <h2 id="stopTitle">PLDT &amp; VITRO Data Center</h2>
+              <span class="exp-loc" id="stopLoc">Davao City</span>
+            </div>
+            <div class="exp-nav">
+              <button class="os-btn sm" id="prevStop" type="button">← Prev</button>
+              <button class="os-btn sm" id="nextStop" type="button">Next →</button>
+            </div>
+          </div>
+
+          <div class="exp-media">
+            <img id="stopMainImg" src="" alt="Stop preview">
+            <div class="exp-thumbs" id="stopThumbs"></div>
+          </div>
+
+          <p class="exp-summary" id="stopSummary"></p>
+
+          <div class="exp-panels">
+            <div class="exp-box exp-reflect">
+              <h4>Personal Reflection</h4>
+              <p id="stopReflection"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         WINDOW 3: PHOTO ARCHIVE
+         ===================================================== -->
+    <div class="window" id="win-photos" data-label="Photo Archive" style="top: 60px; left: 205px; width: 800px;">
+      <div class="titlebar" data-drag="win-photos">
+        <div class="win-controls">
+          <button class="ctl close" data-close="win-photos" type="button" title="Close" aria-label="Close">×</button>
+          <button class="ctl min" data-min="win-photos" type="button" title="Minimize" aria-label="Minimize">−</button>
+          <button class="ctl max" data-max="win-photos" type="button" title="Toggle Full Screen" aria-label="Toggle Full Screen">⤢</button>
+        </div>
+        <span class="win-title">Photo Archive — 13 items</span>
+        <span class="win-meta" id="photoCountTag">Showing: 13</span>
+      </div>
+
+      <div class="win-body photos-body">
+        <div class="filter-strip" id="photoFilters">
+          <button class="flt active" data-filter="all" type="button">All</button>
+          <button class="flt" data-filter="vitro" type="button">VITRO &amp; PLDT</button>
+          <button class="flt" data-filter="buffet" type="button">Buffet 101</button>
+          <button class="flt" data-filter="jairosoft" type="button">Jairosoft</button>
+          <button class="flt" data-filter="psso" type="button">PSSO</button>
+          <button class="flt" data-filter="central911" type="button">Central 911</button>
+          <button class="flt" data-filter="certificate" type="button">Certificate</button>
+          <button class="flt" data-filter="cohort" type="button">Cohort</button>
+        </div>
+
+        <div class="photo-grid" id="photoGrid">
+          <div class="p-item" data-cat="certificate" data-caption="Certificate of Completion — CET Educational Tour in Davao City (November 24, 2026) awarded to Delmar O. Sosmena.">
+            <img src="assets/cert.jpg" alt="Certificate" onerror="this.src='https://placehold.co/400x280/2d6a4f/fefae0?text=Certificate'">
+            <span>Certificate of Completion</span>
+          </div>
+          <div class="p-item" data-cat="cohort" data-caption="With my HCDC BSIT classmates during our CET Educational Tour in Davao City.">
+            <img src="assets/f1.jpg" alt="Cohort 1" onerror="this.src='https://placehold.co/400x280/1d5c63/fefae0?text=Cohort+1'">
+            <span>Tour day with classmates</span>
+          </div>
+          <div class="p-item" data-cat="cohort" data-caption="Mid-tour break and group snapshot with classmates in Davao City.">
+            <img src="assets/f2.jpg" alt="Cohort 2" onerror="this.src='https://placehold.co/400x280/3a5a40/fefae0?text=Cohort+2'">
+            <span>Group memory between stops</span>
+          </div>
+          <div class="p-item" data-cat="vitro" data-caption="Exploring enterprise server infrastructure and emergency systems at PLDT &amp; VITRO.">
+            <img src="assets/vit.jpg" alt="VITRO 1" onerror="this.src='https://placehold.co/400x280/264653/fefae0?text=VITRO+1'">
+            <span>VITRO &amp; PLDT — Data Center</span>
+          </div>
+          <div class="p-item" data-cat="vitro" data-caption="Team snapshot during our technical briefing at VITRO &amp; PLDT.">
+            <img src="assets/vitro2.jpg" alt="VITRO 2" onerror="this.src='https://placehold.co/400x280/264653/fefae0?text=VITRO+2'">
+            <span>VITRO &amp; PLDT — Briefing</span>
+          </div>
+          <div class="p-item" data-cat="buffet" data-caption="Taking a well-deserved lunch break and bonding with the team at Buffet 101, SM Lanang.">
+            <img src="assets/food1.jpg" alt="Buffet 101 1" onerror="this.src='https://placehold.co/400x280/bc6c25/fefae0?text=Buffet+101+1'">
+            <span>Buffet 101 — Lunch Break</span>
+          </div>
+          <div class="p-item" data-cat="buffet" data-caption="Recharging over great food at SM Lanang before heading to our afternoon stops.">
+            <img src="assets/food2.jpg" alt="Buffet 101 2" onerror="this.src='https://placehold.co/400x280/bc6c25/fefae0?text=Buffet+101+2'">
+            <span>Buffet 101 — Fellowship</span>
+          </div>
+          <div class="p-item" data-cat="jairosoft" data-caption="Inside Jairosoft: Learning modern software development workflows, AI solutions, and agile teamwork.">
+            <img src="assets/JAIRO1.jpg" alt="Jairosoft 1" onerror="this.src='https://placehold.co/400x280/2a9d8f/fefae0?text=Jairosoft+1'">
+            <span>Jairosoft — Software Hub</span>
+          </div>
+          <div class="p-item" data-cat="jairosoft" data-caption="Industry talk with Jairosoft engineers on building scalable apps in Davao City.">
+            <img src="assets/jai1.jpg" alt="Jairosoft 2" onerror="this.src='https://placehold.co/400x280/2a9d8f/fefae0?text=Jairosoft+2'">
+            <span>Jairosoft — Dev Q&amp;A</span>
+          </div>
+          <div class="p-item" data-cat="psso" data-caption="Briefing at the Public Safety and Security Office (PSSO) on city-wide coordination and peace protocols.">
+            <img src="assets/bri1.jpg" alt="PSSO 1" onerror="this.src='https://placehold.co/400x280/9b2226/fefae0?text=PSSO+1'">
+            <span>PSSO — Operations</span>
+          </div>
+          <div class="p-item" data-cat="psso" data-caption="Learning how PSSO coordinates security and traffic monitoring across Davao City.">
+            <img src="assets/lear2.jpg" onerror="this.src='https://placehold.co/400x280/9b2226/fefae0?text=PSSO+2'">
+            <span>PSSO — Strategy Session</span>
+          </div>
+          <div class="p-item" data-cat="central911" data-caption="Learning real-time emergency dispatch, CCTV monitoring, and disaster response at Central 911.">
+            <img src="assets/9111.jpg" alt="Central 911 1" onerror="this.src='https://placehold.co/400x280/1b4332/fefae0?text=Central+911+1'">
+            <span>Central 911 — Dispatch</span>
+          </div>
+          <div class="p-item" data-cat="central911" data-caption="Final tour stop at Central Communication and Emergency Response Center (Central 911).">
+            <img src="assets/can1.jpg" alt="Central 911 2" onerror="this.src='https://placehold.co/400x280/1b4332/fefae0?text=Central+911+2'">
+            <span>Central 911 — Live Systems</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         WINDOW 4: FIELD NOTES (Draggable Notepad)
+         ===================================================== -->
+    <div class="window" id="win-notes" data-label="Field Notes.txt" style="top: 86px; left: 310px; width: 650px;">
+      <div class="titlebar" data-drag="win-notes">
+        <div class="win-controls">
+          <button class="ctl close" data-close="win-notes" type="button" title="Close" aria-label="Close">×</button>
+          <button class="ctl min" data-min="win-notes" type="button" title="Minimize" aria-label="Minimize">−</button>
+          <button class="ctl max" data-max="win-notes" type="button" title="Toggle Full Screen" aria-label="Toggle Full Screen">⤢</button>
+        </div>
+        <span class="win-title">Field_Notes.txt — Read Only</span>
+        <span class="win-meta">UTF-8</span>
+      </div>
+
+      <div class="win-body notes-body">
+        <div class="note-section">
+          <h3>01 // Enterprise Infrastructure &amp; Software</h3>
+          <span class="note-meta">VITRO &amp; PLDT • Jairosoft</span>
+          <p>Visiting <strong>VITRO</strong> revealed the physical backbone of modern connectivity—redundant power, cooling, and high-security server racks. At <strong>Jairosoft</strong>, we saw the software layer built on top: agile engineering teams developing cloud and AI solutions right here in Davao.</p>
+        </div>
+
+        <div class="note-section">
+          <h3>02 // Smart-City Public Safety &amp; Dispatch</h3>
+          <span class="note-meta">PSSO Davao • Central 911</span>
+          <p>Seeing the <strong>Public Safety and Security Office (PSSO)</strong> and <strong>Central 911</strong> demonstrated how technology directly saves lives. Real-time CCTV surveillance, GPS tracking, and multi-agency emergency dispatch showed the real-world impact of reliable IT systems.</p>
+        </div>
+
+        <div class="note-section">
+          <h3>03 // Fellowship &amp; Career Perspective</h3>
+          <span class="note-meta">Buffet 101 SM Lanang • Full Cohort</span>
+          <p>Our lunch break at <strong>Buffet 101 SM Lanang</strong> gave us time to reflect, share insights with classmates, and appreciate how every stop connected our classroom lessons to real career paths in technology and public service.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Lightbox Viewer -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close Lightbox">&times;</button>
+    <div class="lb-card">
+      <img id="lbImg" src="" alt="Expanded photo">
+      <p id="lbCaption"></p>
+    </div>
+  </div>
+
+  <!-- Bottom Taskbar / Dock (Dynamically shows ONLY open windows) -->
+  <footer class="taskbar">
+    <div class="task-left">
+      <span class="os-logo">DavaoOS</span>
+      <div class="task-items" id="taskItems"></div>
+    </div>
+    <div class="task-clock" id="clock">14:50</div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
